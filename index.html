@@ -1,253 +1,155 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07111f">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEERAJ STOCK INTELLIGENCE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#eef4ff;font-family:Arial,sans-serif}
-header{padding:22px 16px;background:#101e32;border-bottom:1px solid #263b55}
-h1{font-size:21px;margin:0;color:#55a5ff}
-header p{font-size:12px;color:#9fb2cb}
-nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#0d192a}
-nav button{white-space:nowrap}
-button{border:0;border-radius:9px;padding:11px 15px;background:#203550;color:white;font-weight:bold}
-button.active,.primary{background:#1675e8}
-main{padding:14px;max-width:850px;margin:auto}
-.card{background:#122239;border:1px solid #263c59;border-radius:13px;padding:16px;margin-bottom:13px}
-h2{font-size:16px;margin:0 0 14px}
-h3{font-size:14px;margin:0 0 8px;color:#a9c7ef}
+body{margin:0;background:#080e19;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#101b2d;border-bottom:1px solid #263650}
+h1{font-size:21px;color:#38bdf8;margin:0}
+header p{color:#9aacc4;font-size:12px}
+main{padding:15px;max-width:850px;margin:auto}
+button{background:#087cf0;color:white;border:0;border-radius:8px;padding:11px 16px;margin:4px;cursor:pointer}
+.card{background:#111e31;border:1px solid #263650;border-radius:12px;padding:16px;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.metric{background:#1a304c;padding:13px;border-radius:10px}
-.metric small{color:#a8b9d0}
-.metric strong{display:block;font-size:21px;margin-top:8px}
-.green{color:#38d99b}.red{color:#ff7272}.muted{color:#9fb2cb}
-input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #38506c;background:#091729;color:white;margin:6px 0 12px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:12px 6px;border-bottom:1px solid #2a405c}
-th{color:#9fb2cb}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-section{display:none}
-section.show{display:block}
-footer{text-align:center;padding:22px;color:#8195af;font-size:12px}
-.small{font-size:12px}
+.value{font-size:23px;font-weight:bold;margin-top:8px}
+.green{color:#20d995}.red{color:#ff647c}
+small{color:#9aacc4}
+input{background:#080e19;border:1px solid #354966;color:white;padding:12px;width:100%;border-radius:8px;margin:6px 0}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:11px 5px;border-bottom:1px solid #263650;font-size:13px}
+footer{text-align:center;color:#8293aa;padding:20px;font-size:12px}
 </style>
 </head>
 <body>
 <header>
 <h1>NEERAJ STOCK INTELLIGENCE</h1>
-<p>INDIAN STOCK MARKET • SMART INVESTING • RISK MANAGEMENT</p>
-<div class="row">
-<span class="small">NSE | BSE | EQUITY</span>
-<button onclick="toggleLanguage()" id="lang">हिंदी</button>
-</div>
+<p>Indian Market | Portfolio | Smart Analysis</p>
+<button onclick="toggleLang()" id="lang">हिंदी</button>
 </header>
-
-<nav>
-<button class="active" onclick="showPage('home',this)">Dashboard</button>
-<button onclick="showPage('watch',this)">Watchlist</button>
-<button onclick="showPage('portfolio',this)">Portfolio</button>
-<button onclick="showPage('analysis',this)">Analysis</button>
-<button onclick="showPage('alerts',this)">Alerts</button>
-</nav>
-
 <main>
-<section id="home" class="show">
-<div class="card">
-<div class="row">
-<h2 data-hi="मार्केट डैशबोर्ड" data-en="Market Dashboard">मार्केट डैशबोर्ड</h2>
-<span class="muted small">NSE / BSE</span>
-</div>
+<h2 id="welcome">Market Dashboard</h2>
+<small id="status">Market data: Demo mode – API connection pending</small>
+
 <div class="grid">
-<div class="metric"><small>NIFTY 50</small><strong id="nifty">24,850.00</strong><span class="green small">Demo value</span></div>
-<div class="metric"><small>SENSEX</small><strong id="sensex">81,250.00</strong><span class="green small">Demo value</span></div>
-<div class="metric"><small>BANK NIFTY</small><strong>56,420.00</strong><span class="muted small">Demo value</span></div>
-<div class="metric"><small>INDIA VIX</small><strong>14.25</strong><span class="muted small">Demo value</span></div>
-</div>
-<p class="muted small">ये केवल Demo आंकड़े हैं, Live Market Prices नहीं।</p>
+<div class="card">
+<small>NIFTY 50</small>
+<div class="value">--</div>
+<small>Live feed pending</small>
 </div>
 <div class="card">
-<h2>Market Watch</h2>
+<small>SENSEX</small>
+<div class="value">--</div>
+<small>Live feed pending</small>
+</div>
+<div class="card">
+<small>BANK NIFTY</small>
+<div class="value">--</div>
+<small>Live feed pending</small>
+</div>
+<div class="card">
+<small>INDIA VIX</small>
+<div class="value">--</div>
+<small>Live feed pending</small>
+</div>
+</div>
+
+<div class="card">
+<h3 id="watchtitle">My Watchlist</h3>
+<input id="symbol" placeholder="Stock symbol e.g. RELIANCE">
+<button onclick="addStock()">+ Add Stock</button>
 <table>
-<thead><tr><th>INDEX</th><th>VALUE</th><th>STATUS</th></tr></thead>
-<tbody>
-<tr><td>NIFTY 50</td><td>24,850</td><td class="green">Demo</td></tr>
-<tr><td>SENSEX</td><td>81,250</td><td class="green">Demo</td></tr>
-<tr><td>BANK NIFTY</td><td>56,420</td><td class="green">Demo</td></tr>
-</tbody>
+<thead><tr><th>Symbol</th><th>Status</th></tr></thead>
+<tbody id="stocks"></tbody>
 </table>
 </div>
-<div class="card">
-<h2>My Intelligence</h2>
-<p>Portfolio tracking, technical analysis, stop loss और risk management एक ही जगह।</p>
-<button class="primary" onclick="showPage('watch',document.querySelectorAll('nav button')[1])">Open Watchlist</button>
-</div>
-</section>
 
-<section id="watch">
 <div class="card">
-<h2>My Watchlist</h2>
-<div class="row">
-<input id="stockInput" placeholder="Stock Symbol (e.g. RELIANCE)" style="margin-bottom:0">
-<button class="primary" onclick="addStock()">ADD</button>
-</div>
+<h3 id="porttitle">Portfolio Tracker</h3>
+<input id="stockname" placeholder="Stock Name">
+<input id="qty" type="number" placeholder="Quantity">
+<input id="price" type="number" placeholder="Buy Price">
+<button onclick="addPortfolio()">Add Holding</button>
 <table>
-<thead><tr><th>STOCK</th><th>PRICE</th><th>ACTION</th></tr></thead>
-<tbody id="watchRows"></tbody>
-</table>
-<p class="muted small">Watchlist prices are illustrative demo values.</p>
-</div>
-</section>
-
-<section id="portfolio">
-<div class="card">
-<h2>My Portfolio</h2>
-<label>Stock Symbol</label>
-<input id="pstock" placeholder="e.g. HCLTECH">
-<label>Quantity</label>
-<input id="qty" type="number" placeholder="Number of shares">
-<label>Buy Price (₹)</label>
-<input id="buy" type="number" placeholder="Purchase price">
-<button class="primary" onclick="addHolding()">ADD HOLDING</button>
-</div>
-<div class="card">
-<h2>My Holdings</h2>
-<table>
-<thead><tr><th>STOCK</th><th>QTY</th><th>BUY PRICE</th></tr></thead>
-<tbody id="portfolioRows"></tbody>
+<thead><tr><th>Stock</th><th>Qty</th><th>Buy Price</th></tr></thead>
+<tbody id="portfolio"></tbody>
 </table>
 </div>
-</section>
 
-<section id="analysis">
 <div class="card">
-<h2>Technical Analysis</h2>
-<label>Stock Symbol</label>
-<input id="symbol" placeholder="e.g. HCLTECH">
-<label>Current Price (₹)</label>
-<input id="price" type="number" placeholder="Enter current price">
-<label>Support (₹)</label>
-<input id="support" type="number" placeholder="Support level">
-<label>Resistance (₹)</label>
-<input id="resistance" type="number" placeholder="Resistance level">
-<button class="primary" onclick="analyze()">ANALYZE STOCK</button>
-<div id="result" style="margin-top:15px"></div>
-<p class="muted small">यह basic price-level calculator है, professional technical signal या guaranteed recommendation नहीं।</p>
+<h3>Technical Analysis</h3>
+<p>RSI: <b>Awaiting data</b></p>
+<p>MACD: <b>Awaiting data</b></p>
+<p>EMA 20 / 50 / 200: <b>Awaiting data</b></p>
+<p>ADX: <b>Awaiting data</b></p>
 </div>
-</section>
 
-<section id="alerts">
 <div class="card">
-<h2>Price Alerts</h2>
-<label>Stock Symbol</label>
-<input id="alertStock" placeholder="e.g. RELIANCE">
-<label>Target Price (₹)</label>
-<input id="alertPrice" type="number" placeholder="Enter target">
-<button class="primary" onclick="addAlert()">SAVE ALERT</button>
-<div id="alertList" style="margin-top:15px"></div>
-<p class="muted small">अभी ये saved reminders हैं। Background या push notifications उपलब्ध नहीं हैं।</p>
+<h3>Price Alerts</h3>
+<input id="alertstock" placeholder="Stock Symbol">
+<input id="target" type="number" placeholder="Target Price">
+<button onclick="saveAlert()">Save Alert</button>
+<p id="alertmsg"></p>
 </div>
-</section>
+
+<div class="card">
+<h3>API Connection</h3>
+<p>Upstox API: Not Connected</p>
+<p>Secure server connection required.</p>
+<p>Never enter your API token in this public HTML file.</p>
+</div>
 </main>
-
-<footer>
-NEERAJ STOCK INTELLIGENCE © 2026<br>
-Built for Smarter Investing
-</footer>
+<footer>NEERAJ STOCK INTELLIGENCE<br>Personal Market Dashboard</footer>
 
 <script>
-let hindi=true;
-let watchlist=[
- {name:"HCLTECH",price:1327},
- {name:"RELIANCE",price:1349},
- {name:"ICICIBANK",price:1290},
- {name:"BHARTIARTL",price:1860},
- {name:"WAAREEENER",price:2605}
-];
-let holdings=[];
-let alerts=[];
-
-function showPage(id,btn){
- document.querySelectorAll("section").forEach(s=>s.classList.remove("show"));
- document.getElementById(id).classList.add("show");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
-}
-
-function toggleLanguage(){
- hindi=!hindi;
- document.getElementById("lang").innerText=hindi?"हिंदी":"English";
- document.querySelectorAll("[data-hi]").forEach(el=>{
- el.innerText=hindi?el.dataset.hi:el.dataset.en;
- });
-}
-
-function renderWatch(){
- document.getElementById("watchRows").innerHTML=watchlist.map((s,i)=>`
- <tr>
- <td>${s.name}</td>
- <td>₹${s.price.toLocaleString("en-IN")}</td>
- <td><button onclick="removeStock(${i})">REMOVE</button></td>
- </tr>`).join("");
+let hindi=false;
+function toggleLang(){
+hindi=!hindi;
+document.getElementById('lang').innerText=hindi?'English':'हिंदी';
+document.getElementById('welcome').innerText=hindi?'मार्केट डैशबोर्ड':'Market Dashboard';
+document.getElementById('watchtitle').innerText=hindi?'मेरी वॉचलिस्ट':'My Watchlist';
+document.getElementById('porttitle').innerText=hindi?'पोर्टफोलियो ट्रैकर':'Portfolio Tracker';
 }
 function addStock(){
- let name=document.getElementById("stockInput").value.trim().toUpperCase();
- if(!name)return alert("Enter stock symbol");
- if(watchlist.some(s=>s.name===name))return alert("Already added");
- watchlist.push({name,price:0});
- document.getElementById("stockInput").value="";
- renderWatch();
+let s=document.getElementById('symbol');
+if(!s.value.trim())return;
+let list=JSON.parse(localStorage.getItem('stocks')||'[]');
+list.push(s.value.toUpperCase().trim());
+localStorage.setItem('stocks',JSON.stringify(list));
+s.value='';render();
 }
-function removeStock(i){
- watchlist.splice(i,1);
- renderWatch();
+function addPortfolio(){
+let name=document.getElementById('stockname').value.trim();
+let qty=Number(document.getElementById('qty').value);
+let price=Number(document.getElementById('price').value);
+if(!name||qty<=0||price<=0)return;
+let p=JSON.parse(localStorage.getItem('portfolio')||'[]');
+p.push({name,qty,price});
+localStorage.setItem('portfolio',JSON.stringify(p));
+document.getElementById('stockname').value='';
+document.getElementById('qty').value='';
+document.getElementById('price').value='';
+render();
 }
-function addHolding(){
- let name=document.getElementById("pstock").value.trim().toUpperCase();
- let qty=Number(document.getElementById("qty").value);
- let buy=Number(document.getElementById("buy").value);
- if(!name||qty<=0||buy<=0)return alert("Enter valid details");
- holdings.push({name,qty,buy});
- renderPortfolio();
- document.getElementById("pstock").value="";
- document.getElementById("qty").value="";
- document.getElementById("buy").value="";
+function saveAlert(){
+let s=document.getElementById('alertstock').value.trim();
+let t=Number(document.getElementById('target').value);
+if(!s||t<=0)return;
+let a=JSON.parse(localStorage.getItem('alerts')||'[]');
+a.push({s,t});
+localStorage.setItem('alerts',JSON.stringify(a));
+document.getElementById('alertmsg').innerText='Alert saved locally. Live monitoring not active yet.';
 }
-function renderPortfolio(){
- document.getElementById("portfolioRows").innerHTML=holdings.map(h=>`
- <tr><td>${h.name}</td><td>${h.qty}</td><td>₹${h.buy.toLocaleString("en-IN")}</td></tr>
- `).join("");
+function render(){
+let stocks=JSON.parse(localStorage.getItem('stocks')||'[]');
+document.getElementById('stocks').innerHTML=stocks.map(s=>'<tr><td>'+s+'</td><td>Data pending</td></tr>').join('');
+let p=JSON.parse(localStorage.getItem('portfolio')||'[]');
+document.getElementById('portfolio').innerHTML=p.map(x=>'<tr><td>'+x.name+'</td><td>'+x.qty+'</td><td>₹'+x.price+'</td></tr>').join('');
 }
-function analyze(){
- let name=document.getElementById("symbol").value.toUpperCase();
- let p=Number(document.getElementById("price").value);
- let s=Number(document.getElementById("support").value);
- let r=Number(document.getElementById("resistance").value);
- if(!name||p<=0||s<=0||r<=0||r<=s)return alert("Enter valid values");
- let status=p<=s?"Near/below support":p>=r?"Near/above resistance":"Between support and resistance";
- document.getElementById("result").innerHTML=`
- <div class="metric">
- <h3>${name} Analysis</h3>
- <p>Current Price: ₹${p}</p>
- <p>Support: ₹${s}</p>
- <p>Resistance: ₹${r}</p>
- <strong>${status}</strong>
- </div>`;
-}
-function addAlert(){
- let name=document.getElementById("alertStock").value.trim().toUpperCase();
- let price=Number(document.getElementById("alertPrice").value);
- if(!name||price<=0)return alert("Enter valid alert");
- alerts.push({name,price});
- document.getElementById("alertList").innerHTML=alerts.map(a=>
- `<p>${a.name} — Target ₹${a.price}</p>`).join("");
- document.getElementById("alertStock").value="";
- document.getElementById("alertPrice").value="";
-}
-renderWatch();
+render();
 </script>
 </body>
 </html>
