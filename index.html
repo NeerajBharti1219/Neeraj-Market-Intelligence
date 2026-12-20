@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e1c">
+<title>NEERAJ STOCK INTELLIGENCE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1c;color:#edf2ff;font-family:Arial,sans-serif}
+header{padding:20px;background:#101a2d;border-bottom:1px solid #273550}
+h2{margin:0;color:#50a8ff;font-size:21px}
+.sub{color:#91a4c2;font-size:12px;margin-top:7px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+button{background:#1a2942;color:white;border:1px solid #344665;border-radius:9px;padding:10px;cursor:pointer}
+select,input{background:#101a2d;color:white;border:1px solid #344665;border-radius:8px;padding:10px}
+main{padding:14px;max-width:800px;margin:auto}
+.notice{background:#332817;color:#ffd58b;padding:11px;border-radius:9px;font-size:12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#111d32;border:1px solid #263957;border-radius:12px;padding:14px;margin-bottom:11px}
+.card small{color:#9aabc5}
+.value{font-size:22px;font-weight:bold;margin:9px 0}
+.green{color:#35d69a}.red{color:#ff727e}
+.section{font-size:17px;margin:20px 0 12px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0}
+nav button{white-space:nowrap}
+.active{background:#1674db;border-color:#1674db}
+.stock{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #273550;padding:13px 0}
+.stock:last-child{border:0}
+.stock b{display:block;margin-bottom:5px}
+.stock small{color:#9aabc5}
+input{width:100%;margin:5px 0 10px}
+.primary{background:#1674db;width:100%;padding:12px}
+.panel{display:none}
+.panel.show{display:block}
+footer{text-align:center;color:#7486a2;font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div>
+   <h2>NEERAJ STOCK INTELLIGENCE</h2>
+   <div class="sub">INDIAN MARKET • SMART INVESTING</div>
+  </div>
+  <button onclick="toggleLang()" id="lang">हिंदी</button>
+ </div>
+</header>
+<main>
+ <div class="notice" id="notice">Demo market values only. Live Upstox connection is not active yet.</div>
+ <nav>
+  <button class="active" onclick="show('dashboard',this)" data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</button>
+  <button onclick="show('portfolio',this)" data-en="Portfolio" data-hi="पोर्टफोलियो">Portfolio</button>
+  <button onclick="show('watch',this)" data-en="Watchlist" data-hi="वॉचलिस्ट">Watchlist</button>
+  <button onclick="show('analysis',this)" data-en="Analysis" data-hi="विश्लेषण">Analysis</button>
+ </nav>
+
+ <section id="dashboard" class="panel show">
+  <div class="section" data-en="Market Overview" data-hi="बाजार की स्थिति">Market Overview</div>
+  <div class="grid">
+   <div class="card"><small>NIFTY 50</small><div class="value">26,150</div><span class="green">+0.45% ▲</span></div>
+   <div class="card"><small>SENSEX</small><div class="value">85,400</div><span class="green">+0.32% ▲</span></div>
+   <div class="card"><small>BANK NIFTY</small><div class="value">59,200</div><span class="red">-0.18% ▼</span></div>
+   <div class="card"><small>INDIA VIX</small><div class="value">13.8</div><span class="green">Low volatility</span></div>
+  </div>
+  <div class="section" data-en="Market Watch" data-hi="मार्केट वॉच">Market Watch</div>
+  <div class="card" id="market"></div>
+ </section>
+
+ <section id="portfolio" class="panel">
+  <div class="section" data-en="My Portfolio" data-hi="मेरा पोर्टफोलियो">My Portfolio</div>
+  <div class="card">
+   <small data-en="Your saved investments" data-hi="आपके सेव किए निवेश">Your saved investments</small>
+   <div class="value" id="total">₹0</div>
+   <small data-en="Total purchase value" data-hi="कुल खरीद मूल्य">Total purchase value</small>
+  </div>
+  <div class="card">
+   <label>Stock Symbol</label>
+   <input id="symbol" placeholder="e.g. HCLTECH">
+   <label>Quantity</label>
+   <input id="qty" type="number" placeholder="Number of shares">
+   <label>Buy Price (₹)</label>
+   <input id="price" type="number" placeholder="Purchase price">
+   <button class="primary" onclick="addStock()" data-en="Add Investment" data-hi="निवेश जोड़ें">Add Investment</button>
+  </div>
+  <div class="card" id="holdings">No investments added yet.</div>
+ </section>
+
+ <section id="watch" class="panel">
+  <div class="section" data-en="Watchlist" data-hi="वॉचलिस्ट">Watchlist</div>
+  <div class="card" id="watchitems"></div>
+  <small>Demo watchlist. Live prices will be connected later.</small>
+ </section>
+
+ <section id="analysis" class="panel">
+  <div class="section" data-en="Technical Analysis" data-hi="टेक्निकल एनालिसिस">Technical Analysis</div>
+  <div class="card">
+   <label>Stock Symbol</label>
+   <input id="analyseSymbol" placeholder="e.g. RELIANCE">
+   <button class="primary" onclick="analyse()" data-en="Analyse Stock" data-hi="शेयर का विश्लेषण करें">Analyse Stock</button>
+   <div id="result" style="margin-top:15px">Enter a stock symbol to begin.</div>
+  </div>
+  <div class="card">
+   <b>Tools included in next development stage</b>
+   <p>RSI • MACD • EMA • Moving Averages • Support & Resistance • Stop Loss • Target</p>
+  </div>
+ </section>
+</main>
+<footer>NEERAJ STOCK INTELLIGENCE • Personal Market Assistant</footer>
+
+<script>
+let hindi=false;
+let holdings=JSON.parse(localStorage.getItem('nsi_holdings')||'[]');
+const demo=[
+ ['HCLTECH','1,620','+0.8%'],
+ ['RELIANCE','1,490','+0.5%'],
+ ['ICICIBANK','1,390','+0.4%'],
+ ['BHARTIARTL','2,050','-0.2%'],
+ ['TATAPOWER','380','+1.1%'],
+ ['WAAREEENER','2,605','-0.7%']
+];
+function show(id,btn){
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));
+ document.getElementById(id).classList.add('show');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+}
+function toggleLang(){
+ hindi=!hindi;
+ document.getElementById('lang').textContent=hindi?'English':'हिंदी';
+ document.querySelectorAll('[data-en]').forEach(el=>{
+ el.textContent=hindi?el.dataset.hi:el.dataset.en;
+ });
+ document.getElementById('notice').textContent=hindi?
+ 'ये केवल डेमो बाजार मूल्य हैं। Upstox Live कनेक्शन अभी सक्रिय नहीं है।':
+ 'Demo market values only. Live Upstox connection is not active yet.';
+}
+function renderMarket(){
+ document.getElementById('market').innerHTML=demo.map(s=>
+ `<div class="stock"><div><b>${s[0]}</b><small>Indian Equity</small></div><div>₹${s[1]}<br><small class="${s[2][0]=='+'?'green':'red'}">${s[2]}</small></div></div>`
+ ).join('');
+ document.getElementById('watchitems').innerHTML=demo.map(s=>
+ `<div class="stock"><b>${s[0]}</b><span>₹${s[1]} <small class="${s[2][0]=='+'?'green':'red'}">${s[2]}</small></span></div>`
+ ).join('');
+}
+function save(){
+ localStorage.setItem('nsi_holdings',JSON.stringify(holdings));
+ renderHoldings();
+}
+function addStock(){
+ let symbol=document.getElementById('symbol').value.trim().toUpperCase();
+ let qty=Number(document.getElementById('qty').value);
+ let price=Number(document.getElementById('price').value);
+ if(!symbol||qty<=0||price<=0){alert('Please enter valid stock details');return;}
+ holdings.push({symbol,qty,price});
+ save();
+ document.getElementById('symbol').value='';
+ document.getElementById('qty').value='';
+ document.getElementById('price').value='';
+}
+function renderHoldings(){
+ let total=holdings.reduce((a,b)=>a+b.qty*b.price,0);
+ document.getElementById('total').textContent='₹'+total.toLocaleString('en-IN');
+ document.getElementById('holdings').innerHTML=holdings.length?holdings.map((h,i)=>
+ `<div class="stock"><div><b>${h.symbol}</b><small>${h.qty} shares × ₹${h.price}</small></div><button onclick="removeStock(${i})">Delete</button></div>`
+ ).join(''):'No investments added yet.';
+}
+function removeStock(i){holdings.splice(i,1);save();}
+function analyse(){
+ let s=document.getElementById('analyseSymbol').value.trim().toUpperCase();
+ if(!s){alert('Enter a stock symbol');return;}
+ document.getElementById('result').innerHTML=
+ '<b>'+s+'</b><p>Technical analysis engine will be connected in the next stage.</p><small>Live price, RSI, MACD and trading signals are not yet available.</small>';
+}
+renderMarket();
+renderHoldings();
+</script>
+</body>
+</html>
